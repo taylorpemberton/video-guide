@@ -1,0 +1,20 @@
+{
+  "name": "video-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn one long video into a password-protected guide with chapters",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "cut": "node scripts/cut.mjs",
+    "dev": "wrangler dev",
+    "deploy": "npm test && wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
