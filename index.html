@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
-<title>Video guide</title>
+<title>Story</title>
 <style>
 :root {
   --bg: #0a0a0a; --panel: #161616; --line: #2a2a2a; --text: #fff; --muted: #9a9a9a;
@@ -30,13 +30,13 @@ p { margin: 0; text-wrap: pretty; }
 .toc { display: flex; flex-direction: column; gap: 20px; }
 .list { list-style: none; margin: 0; padding: 0; }
 .pill { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; }
-.pill img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: var(--panel); }
+.pill video { position: static; flex: none; width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: var(--panel); }
 .pill .t { flex: 1; min-width: 0; }
 .pill .d { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* Player */
 .story { position: relative; overflow: hidden; background: #000; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.story video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .tap { position: absolute; inset: 0; cursor: pointer; }
 .shade { position: absolute; left: 0; right: 0; pointer-events: none; transition: opacity .2s; }
 .shade.top { top: 0; height: 130px; background: linear-gradient(rgba(0,0,0,.65), transparent); }
@@ -67,41 +67,21 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .steps li { padding: 12px 0; border-top: 1px solid var(--line); text-wrap: pretty; }
 .steps li:first-child { border-top: 0; }
 
-/* Phone: contents first, then a full-screen story */
-@media (max-width: 899px) {
-  .toc { padding: calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
-  .pill { padding: 10px 0; }
-  .list li + li { border-top: 1px solid var(--line); }
-  .stage { position: fixed; inset: 0; height: 100dvh; background: #000; z-index: 2; }
-  body:not(.playing) .stage { display: none; }
-  body.playing { overflow: hidden; }
-  .story { height: 100%; }
-  .notes { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; max-height: 75dvh; overflow: auto; overscroll-behavior: contain; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; background: var(--panel); transform: translateY(100%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
-  .sheet .notes { transform: none; visibility: visible; transition: transform .3s var(--ease); }
-  .scrim { position: fixed; inset: 0; z-index: 3; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; }
-  .sheet .scrim { opacity: 1; pointer-events: auto; }
-  .notes h2 { padding-right: 48px; }
-  .notes .close { position: absolute; top: 14px; right: 12px; }
-  .notes .steps { padding-top: 8px; }
-}
-
-/* Desktop: chapter pills, phone, steps */
-@media (min-width: 900px) {
-  .app { height: 100dvh; min-height: 560px; display: grid; grid-template-columns: minmax(280px, 340px) auto minmax(240px, 340px); gap: clamp(24px, 4vw, 64px); justify-content: center; align-items: center; padding: 24px; }
-  .toc { max-height: 100%; overflow: auto; padding: 4px; }
-  .list { display: flex; flex-direction: column; gap: 6px; }
-  .pill { min-height: 40px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; transition: background .15s; }
-  .pill img { display: none; }
-  .pill:hover { background: var(--panel); }
-  .pill[aria-current=true] { background: #fff; border-color: #fff; color: #000; }
-  .pill[aria-current=true] .d { color: #555; }
-  .story { height: min(820px, 100dvh - 48px); min-height: 512px; aspect-ratio: 9 / 16; border-radius: 40px; box-shadow: 0 0 0 10px #000, 0 0 0 11px var(--line); }
-  .bars { left: 28px; right: 28px; top: 20px; }
-  .head { left: 28px; right: 16px; top: 28px; }
-  .foot { left: 24px; right: 24px; bottom: 20px; }
-  .phone-only, .scrim { display: none !important; }
-  .notes { display: flex; flex-direction: column; gap: 8px; max-height: 100%; overflow: auto; }
-}
+/* One phone-sized screen. On a computer it sits in the middle. */
+.app { position: relative; height: 100dvh; max-width: 480px; margin: 0 auto; overflow: hidden; }
+.toc { height: 100%; overflow: auto; padding: calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+.pill { padding: 10px 0; }
+.list li + li { border-top: 1px solid var(--line); }
+.stage { position: absolute; inset: 0; background: #000; z-index: 2; }
+body:not(.playing) .stage { display: none; }
+.story { height: 100%; }
+.notes { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; max-height: 75%; overflow: auto; overscroll-behavior: contain; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; background: var(--panel); transform: translateY(100%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+.sheet .notes { transform: none; visibility: visible; transition: transform .3s var(--ease); }
+.scrim { position: absolute; inset: 0; z-index: 3; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.sheet .scrim { opacity: 1; pointer-events: auto; }
+.notes h2 { padding-right: 48px; }
+.notes .close { position: absolute; top: 14px; right: 12px; }
+.notes .steps { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -123,14 +103,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
       <div class="bars" id="bars" aria-hidden="true"></div>
       <div class="head">
         <span class="title" id="title"></span>
-        <button class="icon phone-only" id="close" aria-label="Back to all sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <button class="icon" id="close" aria-label="Back to all sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
       <div class="big" id="big" hidden><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></div>
       <div class="foot">
         <div class="scrub"><span id="now">0:00</span><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position in this section"><span id="len"></span></div>
         <div class="row">
           <button class="btn" id="prev">Back</button>
-          <button class="btn phone-only" id="open">Steps</button>
+          <button class="btn" id="open">Steps</button>
           <button class="btn main" id="next">Next</button>
         </div>
       </div>
@@ -140,28 +120,40 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
   <div class="scrim" id="scrim"></div>
   <aside class="notes" id="notes" aria-label="Steps for this section">
     <h2 id="ntitle"></h2>
-    <button class="icon close phone-only" id="shut" aria-label="Close steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button class="icon close" id="shut" aria-label="Close steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <ul class="steps" id="steps"></ul>
   </aside>
 </div>
 
-<script type="module">
-// Everything in this guide comes from guide.json.
-const guide = await (await fetch('guide.json')).json();
-const CHAPTERS = guide.chapters;
+<script>
+// Edit this part. Put your videos in the clips folder. "steps" is optional.
+const STORY = {
+  title: 'Watering the plants',
+  intro: 'Watch in order, or tap the part you need.',
+  clips: [
+    { video: 'clips/1.mp4', title: 'Find the watering can', steps: ['The watering can is under the sink.', 'Fill it to the line on the side.'] },
+    { video: 'clips/2.mp4', title: 'Water the big plants', steps: ['If the soil feels wet, skip that plant.', 'Pour slowly until water reaches the saucer.'] },
+    { video: 'clips/3.mp4', title: 'Mist the small ones', steps: ['The spray bottle is on the shelf.', 'Two sprays for each plant is enough.'] },
+  ],
+};
+// Nothing below needs a change.
 
+const CHAPTERS = STORY.clips;
 const $ = (id) => document.getElementById(id);
 const v = $('video'), body = document.body, story = $('story'), seek = $('seek');
-const phone = matchMedia('(max-width: 899px)');
 const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let at = -1, dragging = false, wasPlaying = false;
 
-document.title = $('name').textContent = guide.title;
-$('intro').textContent = guide.intro ?? '';
+document.title = $('name').textContent = STORY.title;
+$('intro').textContent = STORY.intro ?? '';
 
 CHAPTERS.forEach((c, i) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button class="pill"><img src="thumbs/${c.file}.jpg" alt="" width="56" height="56"><span class="t"></span><span class="d">${time(Math.round(c.seconds))}</span></button>`;
+  // #t=0.1 makes iPhones draw the first frame as the thumbnail.
+  li.innerHTML = '<button class="pill"><video muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video><span class="t"></span><span class="d"></span></button>';
+  const thumb = li.querySelector('video');
+  thumb.onloadedmetadata = () => { li.querySelector('.d').textContent = time(Math.round(thumb.duration)); };
+  thumb.src = `${c.video}#t=0.1`;
   li.querySelector('.t').textContent = `${i + 1}. ${c.title}`;
   li.firstChild.onclick = () => load(i, true);
   $('list').append(li);
@@ -176,12 +168,11 @@ function load(i, play) {
   const c = CHAPTERS[i];
   if (i !== at) {
     at = i;
-    v.poster = `posters/${c.file}.jpg`;
-    v.src = `clips/${c.file}.mp4`;
+    v.src = c.video;
     $('title').textContent = $('ntitle').textContent = `${i + 1}. ${c.title}`;
     $('steps').replaceChildren(...(c.steps ?? []).map((s) => Object.assign(document.createElement('li'), { textContent: s })));
     $('open').hidden = !c.steps?.length;
-    $('len').textContent = time(Math.round(c.seconds));
+    $('len').textContent = '';
     pills.forEach((p, n) => p.setAttribute('aria-current', n === i));
     $('prev').disabled = i === 0;
     $('prev').style.opacity = i === 0 ? .4 : 1;
@@ -197,10 +188,11 @@ function load(i, play) {
 function start() { v.play().catch(() => sync()); }
 function sync() { $('big').hidden = !v.paused || dragging; }
 function draw() {
-  const d = v.duration || CHAPTERS[at].seconds, p = Math.min(1, v.currentTime / d);
+  const p = v.duration ? Math.min(1, v.currentTime / v.duration) : 0;
   fills.forEach((b, n) => { b.style.transform = `scaleX(${n < at ? 1 : n > at ? 0 : p})`; });
   if (!dragging) seek.value = p;
   $('now').textContent = time(v.currentTime);
+  if (v.duration) $('len').textContent = time(Math.round(v.duration));
 }
 function toggle() { v.paused ? start() : v.pause(); }
 function next() {
@@ -212,7 +204,7 @@ function close() {
   v.pause();
   sheet(false);
   body.classList.remove('playing');
-  history.replaceState(null, '', location.pathname + location.search);
+  history.replaceState(null, '', '#');
 }
 function sheet(open) {
   if (open) { wasPlaying = !v.paused; v.pause(); }
@@ -240,7 +232,7 @@ tap.addEventListener('contextmenu', (e) => e.preventDefault());
 let resumeSeek = false;
 seek.addEventListener('input', () => {
   if (!dragging) { dragging = true; resumeSeek = !v.paused; v.pause(); }
-  v.currentTime = seek.value * (v.duration || CHAPTERS[at].seconds);
+  v.currentTime = seek.value * (v.duration || 0);
 });
 seek.addEventListener('change', () => { dragging = false; resumeSeek ? start() : sync(); });
 
@@ -253,11 +245,11 @@ addEventListener('keydown', (e) => {
   if (e.target === seek) return;
   if (e.key === 'ArrowRight' && at < CHAPTERS.length - 1) load(at + 1, true);
   if (e.key === 'ArrowLeft' && at > 0) load(at - 1, true);
-  if (e.key === 'Escape') body.classList.contains('sheet') ? sheet(false) : phone.matches && close();
+  if (e.key === 'Escape') body.classList.contains('sheet') ? sheet(false) : close();
   if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); toggle(); }
 });
 
-// A link such as #7 opens section 7, paused, ready to play.
+// A link such as #7 opens clip 7, paused, ready to play.
 const fromHash = () => {
   const n = parseInt(location.hash.slice(1), 10);
   const ok = n >= 1 && n <= CHAPTERS.length;

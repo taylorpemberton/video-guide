@@ -1,9 +1,1 @@
-node_modules/
-.wrangler/
-.dev.vars
-.env*
 .DS_Store
-# The long original video stays on your computer.
-*.mov
-*.MOV
-/*.mp4
